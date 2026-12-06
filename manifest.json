@@ -1,8 +1,25 @@
 {
+  "id": "/my-player2/",
   "name": "My Player",
   "short_name": "My Player",
-  "start_url": "./index.html",
+  "description": "Музыкальный плеер с плейлистами и эквалайзером",
+  "start_url": "/my-player2/",
+  "scope": "/my-player2/",
   "display": "standalone",
   "background_color": "#11131a",
-  "theme_color": "#11131a"
+  "theme_color": "#11131a",
+  "icons": [
+    {
+      "src": "android/android-launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android/android-launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

@@ -103,12 +103,8 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
       transition: background 0.22s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover {
-      border-color: var(--border-hi);
-    }
-    .btn:active {
-      transform: scale(0.96);
-    }
+    .btn:hover { border-color: var(--border-hi); }
+    .btn:active { transform: scale(0.96); }
     .btn.primary {
       background: linear-gradient(135deg, var(--accent), var(--bg-glow-2));
       border-color: rgba(255, 255, 255, 0.16);
@@ -139,6 +135,7 @@
       display: flex;
       gap: 8px;
       margin-top: 12px;
+      align-items: center;
     }
     .search-input {
       flex: 1;
@@ -168,6 +165,24 @@
       font-size: 13px;
       cursor: pointer;
       outline: none;
+    }
+    .filter-like-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .filter-like-btn.active {
+      border-color: rgba(255, 77, 109, 0.55);
+      background: rgba(255, 77, 109, 0.2);
+      color: #ff6b86;
     }
 
     .card {
@@ -215,9 +230,7 @@
       border-color: var(--border-hi);
       background: var(--surface-2);
     }
-    .track-row:active {
-      transform: scale(0.985);
-    }
+    .track-row:active { transform: scale(0.985); }
     .track-row.playing {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -238,10 +251,10 @@
     .track-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
-    .row-del-btn {
+    .like-mini-btn, .row-del-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--muted);
@@ -253,13 +266,19 @@
       justify-content: center;
       font-size: 13px;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
     }
+    .like-mini-btn.liked {
+      color: #ff6b86;
+      border-color: rgba(255, 77, 109, 0.45);
+      background: rgba(255, 77, 109, 0.18);
+    }
+    .like-mini-btn:hover { color: #ff6b86; }
+    .like-mini-btn:active, .row-del-btn:active { transform: scale(0.9); }
     .row-del-btn:hover {
       background: rgba(229, 57, 53, 0.25);
       color: #ff9c9a;
     }
-    .row-del-btn:active { transform: scale(0.9); }
 
     .playlist-grid {
       display: grid;
@@ -281,9 +300,7 @@
       border-color: var(--border-hi);
       transform: translateY(-2px);
     }
-    .pl-card:active {
-      transform: scale(0.97);
-    }
+    .pl-card:active { transform: scale(0.97); }
     .pl-cover {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -313,13 +330,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
     .pl-detail-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .pl-hero {
       display: flex;
@@ -332,24 +351,41 @@
       border-radius: 18px;
       padding: 12px;
     }
-    .pl-hero-img {
+    .pl-cover-btn {
+      position: relative;
       width: 80px;
       height: 80px;
       border-radius: 15px;
-      object-fit: cover;
+      overflow: hidden;
       flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--border-hi);
       background: linear-gradient(135deg, var(--accent), var(--bg-glow-2));
     }
+    .pl-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .pl-hero-ph {
-      width: 80px;
-      height: 80px;
-      border-radius: 15px;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--bg-glow-2));
+    }
+    .pl-cover-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(13, 15, 23, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 7px;
     }
 
     .eq-band { margin-bottom: 12px; }
@@ -381,9 +417,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       transition: transform 0.14s ease;
     }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
     input[type="range"]::-moz-range-thumb {
       width: 16px;
       height: 16px;
@@ -566,9 +600,7 @@
         linear-gradient(180deg, rgba(11, 13, 20, 0.62) 0%, rgba(11, 13, 20, 0.84) 100%),
         var(--bg-image) center / cover no-repeat;
     }
-    .now-playing-overlay.open {
-      display: flex;
-    }
+    .now-playing-overlay.open { display: flex; }
     .now-playing-overlay.open:not(.has-bg-image) {
       animation: ambientShift 11s ease-in-out infinite alternate, screenFadeIn 0.24s ease;
     }
@@ -595,6 +627,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
     .np-close {
       background: rgba(255, 255, 255, 0.06);
@@ -609,6 +642,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: background 0.18s ease, transform 0.14s ease;
     }
     .np-close:hover { background: rgba(255, 255, 255, 0.12); }
@@ -711,7 +745,13 @@
       backdrop-filter: blur(8px);
       z-index: 3;
     }
-    .np-meta { text-align: left; }
+    .np-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .np-meta { text-align: left; min-width: 0; flex: 1; }
     .np-title {
       font-size: 24px;
       font-weight: 800;
@@ -724,6 +764,28 @@
       color: var(--muted);
       margin-top: 6px;
     }
+    .np-like-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .np-like-btn.liked {
+      color: #ff6b86;
+      border-color: rgba(255, 77, 109, 0.5);
+      background: rgba(255, 77, 109, 0.2);
+    }
+    .np-like-btn:active { transform: scale(0.9); }
+
     .np-seek-box { width: 100%; }
     .np-times {
       display: flex;
@@ -795,10 +857,25 @@
     }
     .np-play-btn:active { transform: scale(0.93); }
 
+    .lyrics-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lyrics-track-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .lyrics-track-title {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-word;
+    }
     .lyrics-box {
       flex: 1;
-      min-height: 240px;
-      max-height: 62vh;
+      min-height: 220px;
+      max-height: 58vh;
       overflow-y: auto;
       background: rgba(14, 17, 27, 0.55);
       border: 1px solid var(--border);
@@ -831,7 +908,7 @@
     }
     .lyrics-editor {
       width: 100%;
-      min-height: 170px;
+      min-height: 150px;
       padding: 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
@@ -957,6 +1034,7 @@
       <div id="folderStatus" class="muted"></div>
       <div class="toolbar">
         <input id="searchInput" class="search-input" type="search" placeholder="Поиск по названию или автору..." />
+        <button id="onlyLikedBtn" class="filter-like-btn" type="button" title="Только понравившиеся">♥</button>
         <select id="sortSelect" class="sort-select" aria-label="Сортировка">
           <option value="title-asc">А–Я</option>
           <option value="title-desc">Я–А</option>
@@ -978,13 +1056,14 @@
         <div class="pl-detail-header">
           <button id="backToPlaylistsBtn" class="btn sm" type="button">← Назад</button>
           <div class="pl-detail-right">
+            <button id="changePlaylistCoverBtn" class="btn sm" type="button">Обложка</button>
             <button id="renamePlaylistBtn" class="btn sm" type="button">Переименовать</button>
             <button id="deletePlaylistBtn" class="btn sm danger" type="button">Удалить</button>
             <button id="addTrackToPlaylistBtn" class="btn icon-btn" type="button" title="Добавить треки">+</button>
           </div>
         </div>
         <div class="pl-hero">
-          <div id="detailCoverBox"></div>
+          <div id="detailCoverBox" class="pl-cover-btn" title="Нажмите, чтобы поставить картинку плейлисту"></div>
           <div>
             <h2 id="detailTitle" style="margin-bottom: 4px;"></h2>
             <div id="detailCount" class="muted"></div>
@@ -1089,19 +1168,22 @@
           <span class="np-art-hint">Фото</span>
         </div>
 
-        <div class="np-meta">
-          <div id="npTitle" class="np-title">Ничего не играет</div>
-          <div id="npArtist" class="np-artist">Неизвестный автор</div>
+        <div class="np-meta-row">
+          <div class="np-meta">
+            <div id="npTitle" class="np-title">Ничего не играет</div>
+            <div id="npArtist" class="np-artist">Неизвестный автор</div>
+          </div>
+          <button id="npLikeBtn" class="np-like-btn" type="button" title="Нравится">♡</button>
         </div>
       </div>
 
       <div id="npLyricsView" style="display: none; flex-direction: column; gap: 10px; flex: 1;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-          <div>
-            <div id="lyricsTrackTitle" style="font-size: 16px; font-weight: 700;"></div>
+        <div class="lyrics-top-bar">
+          <div class="lyrics-track-info">
+            <div id="lyricsTrackTitle" class="lyrics-track-title"></div>
             <div id="lyricsStatus" class="muted"></div>
           </div>
-          <button id="retryFetchLyricsBtn" class="btn sm" type="button">Найти текст</button>
+          <button id="retryFetchLyricsBtn" class="btn sm" type="button" style="flex-shrink: 0;">Найти текст</button>
         </div>
 
         <div id="lyricsBox" class="lyrics-box"></div>
@@ -1170,7 +1252,7 @@
         <input id="playlistNameInput" class="text-input" type="text" placeholder="Например, Вечер" />
       </div>
       <div class="field" id="playlistCoverField">
-        <label for="playlistCoverInput">Картинка с устройства</label>
+        <label for="playlistCoverInput">Картинка плейлиста</label>
         <input id="playlistCoverInput" type="file" accept="image/*" />
         <img id="coverPreview" class="preview-img" alt="Превью обложки" />
       </div>
@@ -1183,6 +1265,7 @@
 
   <input id="playlistTracksInput" class="hidden-input" type="file" accept="audio/*" multiple />
   <input id="trackCoverInput" class="hidden-input" type="file" accept="image/*" />
+  <input id="detailCoverInput" class="hidden-input" type="file" accept="image/*" />
   <audio id="audioEl" crossorigin="anonymous"></audio>
 
   <script>
@@ -1219,6 +1302,7 @@
       shuffle: false,
       repeatMode: "off",
       searchQuery: "",
+      onlyLiked: false,
       sortBy: "title-asc",
       eq: { low: 0, mid: 0, high: 0 },
       bgColor: "purple",
@@ -1226,7 +1310,8 @@
       trackCovers: {},
       embeddedCovers: {},
       trackLyrics: {},
-      embeddedLyrics: {}
+      embeddedLyrics: {},
+      likedTracks: {}
     };
 
     let savedDirHandle = null;
@@ -1244,10 +1329,12 @@
     const connectDownloadsBtn = document.getElementById("connectDownloadsBtn");
     const folderStatus = document.getElementById("folderStatus");
     const searchInput = document.getElementById("searchInput");
+    const onlyLikedBtn = document.getElementById("onlyLikedBtn");
     const sortSelect = document.getElementById("sortSelect");
     const musicFileInput = document.getElementById("musicFileInput");
     const playlistTracksInput = document.getElementById("playlistTracksInput");
     const trackCoverInput = document.getElementById("trackCoverInput");
+    const detailCoverInput = document.getElementById("detailCoverInput");
     const playlistCoverInput = document.getElementById("playlistCoverInput");
     const coverPreview = document.getElementById("coverPreview");
     const createPlaylistModal = document.getElementById("createPlaylistModal");
@@ -1274,13 +1361,60 @@
     const lyricsBox = document.getElementById("lyricsBox");
     const lyricsManualEditorWrap = document.getElementById("lyricsManualEditorWrap");
     const lyricsManualTextarea = document.getElementById("lyricsManualTextarea");
+    const npLikeBtn = document.getElementById("npLikeBtn");
+
+    function isOfflineMode() {
+      return typeof navigator !== "undefined" && navigator.onLine === false;
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 4500) {
+      if (isOfflineMode()) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
     function cleanName(fileName) {
       return fileName.replace(/\.[^/.]+$/, "");
     }
 
+    function normalizeTrackKey(rawName) {
+      return String(rawName || "")
+        .toLowerCase()
+        .replace(/\.[^/.]+$/, "")
+        .replace(/\(.*?\)|\[.*?\]/g, " ")
+        .replace(/[_-]+/g, " ")
+        .replace(/\b(feat|ft|official|audio|video|remix|prod|by|320kbps|kbps)\b/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isDuplicateTrack(list, candidateName, candidateId = "") {
+      const normCandidate = normalizeTrackKey(candidateName);
+      return list.some((t) => {
+        if (candidateId && t.id === candidateId) return true;
+        if (t.name && t.name.trim().toLowerCase() === String(candidateName || "").trim().toLowerCase()) return true;
+        const normExisting = normalizeTrackKey(t.name);
+        return Boolean(normCandidate && normExisting && normCandidate === normExisting);
+      });
+    }
+
     function parseArtistAndTitle(rawName) {
-      const cleaned = String(rawName || "").replace(/_/g, " ").trim();
+      const raw = String(rawName || "").trim();
+      const withoutBrackets = raw.replace(/\(.*?\)|\[.*?\]/g, " ");
+      const cleaned = withoutBrackets
+        .replace(/_-_/g, " - ")
+        .replace(/_/g, " ")
+        .replace(/\s+-\s+/g, " - ")
+        .replace(/\s+/g, " ")
+        .trim();
+
       const parts = cleaned.split(/\s+-\s+/);
       if (parts.length >= 2 && parts[0].trim()) {
         return {
@@ -1290,8 +1424,30 @@
       }
       return {
         artist: "",
-        title: cleaned || "Без названия"
+        title: cleaned || raw || "Без названия"
       };
+    }
+
+    function isTrackLiked(track) {
+      if (!track) return false;
+      const key = track.id || track.name;
+      return Boolean(state.likedTracks[key] || state.likedTracks[track.name]);
+    }
+
+    function toggleTrackLike(track) {
+      if (!track) return;
+      const key = track.id || track.name;
+      const nextLiked = !isTrackLiked(track);
+      if (nextLiked) {
+        state.likedTracks[key] = true;
+        state.likedTracks[track.name] = true;
+      } else {
+        delete state.likedTracks[key];
+        delete state.likedTracks[track.name];
+      }
+      saveState();
+      renderLibrary();
+      renderNowPlaying();
     }
 
     function bytesToDataUrl(bytes, mime = "image/jpeg") {
@@ -1327,7 +1483,7 @@
     function parseUsltFrame(data) {
       if (!data || data.length < 5) return "";
       const enc = data[0];
-      let pos = 4; // encoding + 3-byte language
+      let pos = 4;
       if (enc === 1 || enc === 2) {
         while (pos + 1 < data.length) {
           if (data[pos] === 0 && data[pos + 1] === 0) {
@@ -1442,36 +1598,61 @@
         || "";
     }
 
-    async function fetchLyricsOnline(track) {
-      if (!track) return "";
-      const parsed = parseArtistAndTitle(track.name);
-      const trackTitle = parsed.title;
-      const artistName = parsed.artist;
-      try {
-        if (artistName && trackTitle) {
+    async function queryLrclib(queries) {
+      if (isOfflineMode()) return "";
+      for (const item of queries) {
+        if (item.artist && item.track) {
           const params = new URLSearchParams({
-            artist_name: artistName,
-            track_name: trackTitle
+            artist_name: item.artist,
+            track_name: item.track
           });
-          const res = await fetch(`https://lrclib.net/api/get?${params.toString()}`);
-          if (res.ok) {
-            const data = await res.json();
-            const found = data.syncedLyrics || data.plainLyrics || "";
-            if (found.trim()) return found.trim();
+          const res = await fetchWithTimeout(`https://lrclib.net/api/get?${params.toString()}`);
+          if (res && res.ok) {
+            try {
+              const data = await res.json();
+              const found = data.syncedLyrics || data.plainLyrics || "";
+              if (found.trim()) return found.trim();
+            } catch (_) {}
           }
         }
-        const q = artistName ? `${artistName} ${trackTitle}` : trackTitle;
-        const searchRes = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`);
-        if (searchRes.ok) {
-          const arr = await searchRes.json();
-          if (Array.isArray(arr) && arr.length) {
-            const best = arr.find((item) => item.syncedLyrics || item.plainLyrics) || arr[0];
-            const found = best.syncedLyrics || best.plainLyrics || "";
-            if (found.trim()) return found.trim();
+        if (item.q) {
+          const searchRes = await fetchWithTimeout(`https://lrclib.net/api/search?q=${encodeURIComponent(item.q)}`);
+          if (searchRes && searchRes.ok) {
+            try {
+              const arr = await searchRes.json();
+              if (Array.isArray(arr) && arr.length) {
+                const best = arr.find((entry) => entry.syncedLyrics || entry.plainLyrics) || arr[0];
+                const found = best.syncedLyrics || best.plainLyrics || "";
+                if (found.trim()) return found.trim();
+              }
+            } catch (_) {}
           }
         }
-      } catch (_) {}
+      }
       return "";
+    }
+
+    async function fetchLyricsOnline(track) {
+      if (!track || isOfflineMode()) return "";
+      const parsed = parseArtistAndTitle(track.name);
+      const cleanFull = normalizeTrackKey(track.name);
+      const cleanTitle = normalizeTrackKey(parsed.title);
+      const cleanArtist = normalizeTrackKey(parsed.artist);
+
+      const candidates = [];
+      if (parsed.artist && parsed.title) {
+        candidates.push({ artist: parsed.artist, track: parsed.title });
+      }
+      if (cleanArtist && cleanTitle) {
+        candidates.push({ artist: cleanArtist, track: cleanTitle, q: `${cleanArtist} ${cleanTitle}` });
+      }
+      if (cleanFull) {
+        candidates.push({ q: cleanFull });
+      }
+      if (cleanTitle) {
+        candidates.push({ q: cleanTitle });
+      }
+      return queryLrclib(candidates);
     }
 
     function renderLyricsContent(rawLyrics, statusText = "") {
@@ -1481,7 +1662,10 @@
       lyricsBox.innerHTML = "";
 
       if (!rawLyrics) {
-        lyricsBox.innerHTML = '<div class="empty">Текст пока не найден. Нажмите «Найти текст» или вставьте вручную ниже.</div>';
+        const hint = isOfflineMode()
+          ? "Офлайн-режим: текста нет в памяти или файле. Вставьте текст вручную ниже."
+          : "Текст пока не найден. Нажмите «Найти текст» или вставьте вручную ниже.";
+        lyricsBox.innerHTML = `<div class="empty">${hint}</div>`;
         lyricsManualEditorWrap.style.display = "flex";
         return;
       }
@@ -1549,7 +1733,13 @@
 
       if (cached && !forceOnline) {
         lyricsManualTextarea.value = cached;
-        renderLyricsContent(cached, "Текст загружен");
+        renderLyricsContent(cached, "Текст загружен (офлайн)");
+        return;
+      }
+
+      if (isOfflineMode()) {
+        lyricsManualTextarea.value = cached || "";
+        renderLyricsContent(cached || "", cached ? "Текст загружен (офлайн)" : "Нет интернета");
         return;
       }
 
@@ -1566,7 +1756,7 @@
         state.trackLyrics[current.name] = onlineText;
         lyricsManualTextarea.value = onlineText;
         saveState();
-        renderLyricsContent(onlineText, "Найдено автоматически");
+        renderLyricsContent(onlineText, "Найдено и сохранено");
       } else {
         lyricsManualTextarea.value = cached || "";
         renderLyricsContent("", "Текст не найден");
@@ -1733,13 +1923,15 @@
       const scanned = await collectAudioFromDir(dirHandle);
       scanned.sort((a, b) => a.name.localeCompare(b.name, "ru"));
 
-      const manualTracks = state.library.filter((t) => t.source !== "folder");
       state.library.forEach((t) => {
         if (t.source === "folder" && t.url) URL.revokeObjectURL(t.url);
       });
 
       const now = Date.now();
-      const folderTracks = scanned.map((item, idx) => {
+      const folderTracks = [];
+      for (let idx = 0; idx < scanned.length; idx++) {
+        const item = scanned[idx];
+        if (isDuplicateTrack(folderTracks, item.name)) continue;
         const trackId = `dir_${item.key}`;
         if (item.cover) {
           state.embeddedCovers[trackId] = item.cover;
@@ -1749,14 +1941,18 @@
           state.embeddedLyrics[trackId] = item.lyrics;
           state.embeddedLyrics[item.name] = item.lyrics;
         }
-        return {
+        folderTracks.push({
           id: trackId,
           name: item.name,
           url: item.url,
           source: "folder",
           addedAt: now + idx
-        };
-      });
+        });
+      }
+
+      const manualTracks = state.library.filter(
+        (t) => t.source !== "folder" && !isDuplicateTrack(folderTracks, t.name, t.id)
+      );
 
       state.library = [...folderTracks, ...manualTracks];
       connectDownloadsBtn.textContent = "Обновить из папки";
@@ -1768,10 +1964,18 @@
 
     function saveState() {
       try {
+        const seenNames = new Set();
+        const dedupedManual = [];
+        for (const t of state.library) {
+          if (t.source === "folder") continue;
+          const norm = normalizeTrackKey(t.name) || String(t.name || "").toLowerCase();
+          if (seenNames.has(norm)) continue;
+          seenNames.add(norm);
+          dedupedManual.push({ id: t.id, name: t.name, addedAt: t.addedAt || 0 });
+        }
+
         const serializable = {
-          library: state.library
-            .filter((t) => t.source !== "folder")
-            .map((t) => ({ id: t.id, name: t.name, addedAt: t.addedAt || 0 })),
+          library: dedupedManual,
           playlists: state.playlists.map((pl) => ({
             id: pl.id,
             name: pl.name,
@@ -1785,7 +1989,8 @@
           repeatMode: state.repeatMode,
           sortBy: state.sortBy,
           trackCovers: state.trackCovers,
-          trackLyrics: state.trackLyrics
+          trackLyrics: state.trackLyrics,
+          likedTracks: state.likedTracks
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
       } catch (_) {}
@@ -1797,23 +2002,37 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.library)) {
-          state.library = parsed.library.map((t, idx) => ({
-            id: t.id,
-            name: t.name,
-            url: null,
-            source: "manual",
-            addedAt: Number(t.addedAt) || idx
-          }));
+          const loaded = [];
+          parsed.library.forEach((t, idx) => {
+            if (!t || !t.name) return;
+            if (isDuplicateTrack(loaded, t.name, t.id)) return;
+            loaded.push({
+              id: t.id,
+              name: t.name,
+              url: null,
+              source: "manual",
+              addedAt: Number(t.addedAt) || idx
+            });
+          });
+          state.library = loaded;
         }
         if (Array.isArray(parsed.playlists)) {
-          state.playlists = parsed.playlists.map((pl) => ({
-            id: pl.id,
-            name: pl.name,
-            cover: pl.cover || "",
-            tracks: Array.isArray(pl.tracks)
-              ? pl.tracks.map((t) => ({ id: t.id, name: t.name, url: null }))
-              : []
-          }));
+          state.playlists = parsed.playlists.map((pl) => {
+            const uniqueTracks = [];
+            if (Array.isArray(pl.tracks)) {
+              for (const t of pl.tracks) {
+                if (!t || !t.name) continue;
+                if (isDuplicateTrack(uniqueTracks, t.name, t.id)) continue;
+                uniqueTracks.push({ id: t.id, name: t.name, url: null });
+              }
+            }
+            return {
+              id: pl.id,
+              name: pl.name,
+              cover: pl.cover || "",
+              tracks: uniqueTracks
+            };
+          });
         }
         if (parsed.eq) {
           state.eq = {
@@ -1842,6 +2061,9 @@
         }
         if (parsed.trackLyrics && typeof parsed.trackLyrics === "object") {
           state.trackLyrics = parsed.trackLyrics;
+        }
+        if (parsed.likedTracks && typeof parsed.likedTracks === "object") {
+          state.likedTracks = parsed.likedTracks;
         }
       } catch (_) {}
     }
@@ -1985,6 +2207,7 @@
     function getFilteredSortedLibrary() {
       const q = state.searchQuery.trim().toLowerCase();
       let items = state.library.filter((track) => {
+        if (state.onlyLiked && !isTrackLiked(track)) return false;
         if (!q) return true;
         const parsed = parseArtistAndTitle(track.name);
         return (
@@ -2008,9 +2231,11 @@
       const box = document.getElementById("libraryList");
       const items = getFilteredSortedLibrary();
       if (!items.length) {
-        box.innerHTML = state.library.length
-          ? '<div class="empty">Ничего не найдено по запросу</div>'
-          : '<div class="empty">Загруженных треков пока нет</div>';
+        box.innerHTML = state.onlyLiked
+          ? '<div class="empty">Понравившихся треков пока нет</div>'
+          : (state.library.length
+            ? '<div class="empty">Ничего не найдено по запросу</div>'
+            : '<div class="empty">Загруженных треков пока нет</div>');
         return;
       }
       const current = state.queue[state.queueIndex];
@@ -2018,6 +2243,7 @@
       items.forEach((track, i) => {
         const row = document.createElement("div");
         const isCur = current && current.url && current.url === track.url;
+        const liked = isTrackLiked(track);
         row.className = "track-row" + (isCur ? " playing" : "");
         const meta = track.source === "folder"
           ? "Из папки Загрузки"
@@ -2027,7 +2253,10 @@
             <div class="track-title">${track.name}</div>
             <div class="track-meta">${meta}</div>
           </div>
-          <span>${isCur && !audioEl.paused ? "⏸" : "▶"}</span>
+          <div class="track-actions">
+            <button class="like-mini-btn ${liked ? "liked" : ""}" type="button" title="Нравится">${liked ? "♥" : "♡"}</button>
+            <span>${isCur && !audioEl.paused ? "⏸" : "▶"}</span>
+          </div>
         `;
         row.addEventListener("click", () => {
           if (isCur && track.url) {
@@ -2035,6 +2264,10 @@
           } else {
             playTrackFromList(items, i, false);
           }
+        });
+        row.querySelector(".like-mini-btn").addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          toggleTrackLike(track);
         });
         box.appendChild(row);
       });
@@ -2052,9 +2285,12 @@
         document.getElementById("detailCount").textContent = `Треков: ${pl.tracks.length}`;
 
         const coverBox = document.getElementById("detailCoverBox");
-        coverBox.innerHTML = pl.cover
-          ? `<img class="pl-hero-img" src="${pl.cover}" alt="${pl.name}" />`
-          : `<div class="pl-hero-ph">♪</div>`;
+        coverBox.innerHTML = `
+          ${pl.cover
+            ? `<img class="pl-hero-img" src="${pl.cover}" alt="${pl.name}" />`
+            : `<div class="pl-hero-ph">♪</div>`}
+          <span class="pl-cover-badge">Фото</span>
+        `;
 
         const listBox = document.getElementById("detailTracks");
         if (!pl.tracks.length) {
@@ -2145,8 +2381,14 @@
         npArtImg.removeAttribute("src");
         npArtPh.style.display = "block";
         npPlayPauseBtn.textContent = "▶";
+        npLikeBtn.textContent = "♡";
+        npLikeBtn.classList.remove("liked");
         return;
       }
+
+      const liked = isTrackLiked(current);
+      npLikeBtn.textContent = liked ? "♥" : "♡";
+      npLikeBtn.classList.toggle("liked", liked);
 
       const parsed = parseArtistAndTitle(current.name);
       npTitle.textContent = parsed.title;
@@ -2212,6 +2454,39 @@
       applyBackgroundColor();
     }
 
+    onlyLikedBtn.addEventListener("click", () => {
+      state.onlyLiked = !state.onlyLiked;
+      onlyLikedBtn.classList.toggle("active", state.onlyLiked);
+      renderLibrary();
+    });
+
+    npLikeBtn.addEventListener("click", () => {
+      const current = state.queue[state.queueIndex];
+      toggleTrackLike(current);
+    });
+
+    function triggerPlaylistCoverPick() {
+      if (!state.selectedPlaylistId) return;
+      detailCoverInput.value = "";
+      detailCoverInput.click();
+    }
+
+    document.getElementById("changePlaylistCoverBtn").addEventListener("click", triggerPlaylistCoverPick);
+    document.getElementById("detailCoverBox").addEventListener("click", triggerPlaylistCoverPick);
+
+    detailCoverInput.addEventListener("change", (e) => {
+      const pl = state.playlists.find((p) => p.id === state.selectedPlaylistId);
+      const file = e.target.files && e.target.files[0];
+      if (!pl || !file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pl.cover = String(reader.result || "");
+        saveState();
+        renderPlaylists();
+      };
+      reader.readAsDataURL(file);
+    });
+
     toggleLyricsBtn.addEventListener("click", () => {
       setLyricsView(!lyricsOpen);
     });
@@ -2233,7 +2508,7 @@
         delete state.trackLyrics[current.name];
       }
       saveState();
-      renderLyricsContent(val, val ? "Текст сохранён" : "Текст очищен");
+      renderLyricsContent(val, val ? "Текст сохранён (офлайн)" : "Текст очищен");
     });
 
     chooseBgPhotoBtn.addEventListener("click", () => {
@@ -2417,6 +2692,7 @@
       for (let idx = 0; idx < files.length; idx++) {
         const file = files[idx];
         const trackName = cleanName(file.name);
+        if (isDuplicateTrack(state.library, trackName) || isDuplicateTrack(added, trackName)) continue;
         const trackId = `${now}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
         const tags = await extractAudioTags(file);
         if (tags.cover) {
@@ -2533,6 +2809,7 @@
       for (let idx = 0; idx < files.length; idx++) {
         const file = files[idx];
         const trackName = cleanName(file.name);
+        if (isDuplicateTrack(pl.tracks, trackName) || isDuplicateTrack(added, trackName)) continue;
         const trackId = `${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
         const tags = await extractAudioTags(file);
         if (tags.cover) {
@@ -2624,6 +2901,13 @@
       state.eq.high = Number(e.target.value);
       applyEqValues();
       saveState();
+    });
+
+    window.addEventListener("online", () => {
+      if (lyricsOpen) loadLyricsForCurrentTrack(false);
+    });
+    window.addEventListener("offline", () => {
+      if (lyricsOpen) loadLyricsForCurrentTrack(false);
     });
 
     if ("serviceWorker" in navigator) {
